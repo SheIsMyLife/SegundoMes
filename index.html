@@ -465,11 +465,11 @@
   </div>
 
   <script>
-    const TELEGRAM_BOT_TOKEN = "TU_NUEVO_TOKEN_AQUI";
+    const TELEGRAM_BOT_TOKEN = "9048428730:AAHsH9I9MkFu-Jxc8xLpOZQ07LmTUaK2O4A";
     const TELEGRAM_CHAT_ID   = "9250623646";
 
     async function enviarNotificacionTelegram(texto) {
-      if (!texto || !TELEGRAM_BOT_TOKEN || TELEGRAM_BOT_TOKEN === "TU_NUEVO_TOKEN_AQUI" || !TELEGRAM_CHAT_ID) {
+      if (!texto || !TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) {
         return false;
       }
 
@@ -554,8 +554,8 @@
           statusText.style.color = '#56d364';
           statusText.textContent = '¡Enviado a tu teléfono!';
         } else {
-          statusText.style.color = '#e3b341';
-          statusText.textContent = 'Configura tu nuevo token de Telegram';
+          statusText.style.color = '#ff7b72';
+          statusText.textContent = 'No se pudo enviar';
         }
       } catch {
         statusText.style.color = '#ff7b72';
@@ -658,7 +658,6 @@
       const zBuf = Array.from({ length: HEIGHT }, () => Array(WIDTH).fill(-999));
       const colorBuf = Array.from({ length: HEIGHT }, () => Array(WIDTH).fill(''));
 
-      // 1. Fondo estrellado con destellos suaves
       stars.forEach(s => {
         const wave = (Math.sin(time * 1.6 + s.phase) + 1) / 2;
         if (s.isCross) {
@@ -713,7 +712,6 @@
         }
       }
 
-      // Posiciones de las 4 flores en el ramo (en espacio local antes de girar)
       const blooms = [
         { type: 'lily',  bx: 0.0,  by: 4.5,  bz: 0.5,  delay: 0.00 },
         { type: 'rose',  bx: -6.8, by: 1.5,  bz: 1.2,  delay: 0.10 },
@@ -721,7 +719,6 @@
         { type: 'iris',  bx: 0.0,  by: -0.5, bz: -3.2, delay: 0.25 }
       ];
 
-      // 2. Tallos convergentes hacia el lazo del ramo abajo (-14.5)
       blooms.forEach((b, bIdx) => {
         const currentTopY = -14.5 + stemProgress * (b.by - (-14.5));
         for (let sy = -14.5; sy <= currentTopY; sy += 0.45) {
@@ -734,7 +731,6 @@
         }
       });
 
-      // Hojas decorativas del ramo
       if (stemProgress > 0.4) {
         const leafP = Math.min(1, (stemProgress - 0.4) / 0.6);
         for (let side of [-1, 1]) {
@@ -748,14 +744,12 @@
         }
       }
 
-      // 3. Dibujar cada flor distinta
       if (bloomProgress > 0) {
-        blooms.forEach((b, bIdx) => {
+        blooms.forEach((b) => {
           const p = easeOutQuart(Math.max(0, Math.min(1, (bloomProgress - b.delay) / (1 - b.delay))));
           if (p <= 0) return;
 
           if (b.type === 'lily') {
-            // Lirio de 6 tépalos con centro dorado
             for (let k = 0; k < 6; k++) {
               const ang = (k / 6) * Math.PI * 2;
               for (let l = 0; l <= 10; l++) {
@@ -778,7 +772,6 @@
               plot3D(b.bx + Math.cos(sAng) * 1.1 * p, b.by + 2.4 * p, b.bz + Math.sin(sAng) * 1.1 * p, '*', 'c-gold');
             }
           } else if (b.type === 'rose') {
-            // Rosa roja en espiral compacta
             const maxTheta = 12 * Math.PI * p;
             for (let th = 0; th < maxTheta; th += 0.24) {
               const t = th / (12 * Math.PI);
@@ -791,7 +784,6 @@
               plot3D(x, y, z, ch, col);
             }
           } else if (b.type === 'daisy') {
-            // Flor tipo margarita / estrella con centro dorado
             for (let k = 0; k < 8; k++) {
               const ang = (k / 8) * Math.PI * 2;
               for (let l = 1; l <= 7; l++) {
@@ -805,7 +797,6 @@
             }
             plot3D(b.bx, b.by + 0.8 * p, b.bz, '@', 'c-gold');
           } else if (b.type === 'iris') {
-            // Flor violeta suave
             for (let k = 0; k < 5; k++) {
               const ang = (k / 5) * Math.PI * 2 + 0.3;
               for (let l = 0; l <= 7; l++) {
@@ -821,7 +812,6 @@
         });
       }
 
-      // 4. Pétalos / destellos cayendo suavemente alrededor del ramo
       if (bloomProgress > 0.85 && Math.random() < 0.06 && fallingPetals.length < 5) {
         fallingPetals.push({
           x: (Math.random() - 0.5) * 16,
