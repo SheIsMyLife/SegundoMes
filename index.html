@@ -13,7 +13,6 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      touch-action: manipulation;
       -webkit-tap-highlight-color: transparent;
     }
 
@@ -27,8 +26,13 @@
       overscroll-behavior: none;
       position: fixed;
       inset: 0;
+      touch-action: none;
       user-select: none;
       -webkit-user-select: none;
+    }
+
+    button, textarea, input {
+      touch-action: manipulation;
     }
 
     /* ================= PANTALLA DE LA CARTA ================= */
@@ -115,7 +119,7 @@
       border-radius: 8px;
       padding: 8px 10px;
       font-family: 'Courier New', Courier, monospace;
-      font-size: 16px; /* Evita auto-zoom en iOS al enfocar */
+      font-size: 16px;
       line-height: 1.35;
       outline: none;
       user-select: text;
@@ -260,10 +264,12 @@
     /* ================= PANTALLA DEL RAMO ASCII ================= */
     #scene-container {
       height: 100dvh;
+      width: 100vw;
       display: flex;
       flex-direction: column;
       background-color: #050608;
       opacity: 0;
+      overflow: hidden;
       transition: opacity 1s ease;
     }
 
@@ -273,20 +279,23 @@
 
     .canvas-wrapper {
       flex: 1;
+      width: 100%;
       position: relative;
       display: flex;
       justify-content: center;
       align-items: center;
       overflow: hidden;
-      padding: 4px;
+      padding: 0;
     }
 
     pre#ascii-display {
-      font-size: clamp(5.6px, 1.62vw, 13px);
+      font-size: clamp(3.6px, 1.15vw, 12px);
       line-height: 1.0;
-      letter-spacing: clamp(0.15px, 0.1vw, 0.8px);
+      letter-spacing: 0px;
       text-align: center;
       white-space: pre;
+      max-width: 100%;
+      overflow: hidden;
     }
 
     .hud-top-right {
@@ -468,10 +477,16 @@
   </div>
 
   <script>
-    // Bloqueo de zoom por pellizco (iOS/Android) y doble toque
+    // Bloqueo estricto de zoom, pellizco y arrastre accidental de pantalla
     document.addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
     document.addEventListener('gesturechange', (e) => e.preventDefault(), { passive: false });
     document.addEventListener('gestureend', (e) => e.preventDefault(), { passive: false });
+
+    document.addEventListener('touchmove', (e) => {
+      if (e.touches.length > 1 || e.target.closest('#scene-container')) {
+        e.preventDefault();
+      }
+    }, { passive: false });
 
     let lastTouchEnd = 0;
     document.addEventListener('touchend', (e) => {
@@ -597,7 +612,6 @@
 
     sendNoteBtn.addEventListener('click', manejarEnvioComentario);
 
-    // Enviar al presionar Enter en PC o teléfono
     boyfriendNote.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' && !e.shiftKey) {
         e.preventDefault();
@@ -698,7 +712,6 @@
       const zBuf = Array.from({ length: HEIGHT }, () => Array(WIDTH).fill(-999));
       const colorBuf = Array.from({ length: HEIGHT }, () => Array(WIDTH).fill(''));
 
-      // 1. Fondo estrellado con destellos suaves
       stars.forEach(s => {
         const wave = (Math.sin(time * 1.6 + s.phase) + 1) / 2;
         if (s.isCross) {
@@ -753,7 +766,6 @@
         }
       }
 
-      // Ramo lleno de 9 flores distintas en distintas alturas y profundidades
       const blooms = [
         { type: 'lily',  bx: 0.0,   by: 5.8,  bz: 0.8,  scale: 1.25, delay: 0.00 },
         { type: 'rose',  bx: -7.5,  by: 3.2,  bz: 1.8,  scale: 1.25, delay: 0.06 },
@@ -766,7 +778,6 @@
         { type: 'rose',  bx: 0.0,   by: 1.6,  bz: 3.6,  scale: 1.15, delay: 0.36 }
       ];
 
-      // 2. Tallos convergentes hacia el lazo del ramo abajo (-14.5)
       blooms.forEach((b, bIdx) => {
         const currentTopY = -14.5 + stemProgress * (b.by - (-14.5));
         for (let sy = -14.5; sy <= currentTopY; sy += 0.42) {
@@ -779,7 +790,6 @@
         }
       });
 
-      // Hojas y follaje abundante alrededor del ramo
       if (stemProgress > 0.35) {
         const leafP = Math.min(1, (stemProgress - 0.35) / 0.65);
         for (let side of [-1, 1]) {
@@ -796,7 +806,6 @@
         }
       }
 
-      // 3. Dibujar cada flor del ramo lleno
       if (bloomProgress > 0) {
         blooms.forEach((b) => {
           const p = easeOutQuart(Math.max(0, Math.min(1, (bloomProgress - b.delay) / (1 - b.delay))));
@@ -866,7 +875,6 @@
         });
       }
 
-      // 4. Pétalos / destellos cayendo suavemente alrededor del ramo
       if (bloomProgress > 0.85 && Math.random() < 0.06 && fallingPetals.length < 6) {
         fallingPetals.push({
           x: (Math.random() - 0.5) * 20,
