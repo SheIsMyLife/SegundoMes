@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#050608">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -13,16 +13,22 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    body {
+    html, body {
       background-color: #050608;
       color: #c9d1d9;
       font-family: 'Courier New', Courier, monospace;
-      min-height: 100dvh;
+      height: 100dvh;
       width: 100vw;
       overflow: hidden;
+      overscroll-behavior: none;
+      position: fixed;
+      inset: 0;
       user-select: none;
+      -webkit-user-select: none;
     }
 
     /* ================= PANTALLA DE LA CARTA ================= */
@@ -35,7 +41,7 @@
       align-items: center;
       z-index: 100;
       padding: clamp(12px, 3.5vw, 28px);
-      overflow-y: auto;
+      overflow: hidden;
       transition: opacity 0.8s ease, visibility 0.8s ease;
     }
 
@@ -52,20 +58,14 @@
       border-radius: 18px;
       max-width: 460px;
       width: 100%;
-      padding: clamp(20px, 4.5vw, 34px) clamp(16px, 4.5vw, 28px);
+      padding: clamp(18px, 4.2vw, 32px) clamp(15px, 4.2vw, 26px);
       text-align: center;
       position: relative;
-      animation: floatCard 4s ease-in-out infinite;
-    }
-
-    @keyframes floatCard {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-5px); }
     }
 
     .letter-icon {
       font-size: clamp(20px, 4.5vw, 26px);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       color: #ff4d6d;
       text-shadow: 0 0 12px rgba(255, 77, 109, 0.65);
     }
@@ -76,54 +76,56 @@
       font-weight: normal;
       color: #fff0f3;
       letter-spacing: 0.4px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .letter-subtitle {
       font-size: clamp(11.5px, 3vw, 13px);
       color: #9e9aa3;
-      line-height: 1.5;
-      margin-bottom: 16px;
+      line-height: 1.45;
+      margin-bottom: 14px;
     }
 
     /* Caja de comentario */
     .note-section {
       text-align: left;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       background: rgba(255, 255, 255, 0.025);
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 12px;
-      padding: 11px 13px;
+      padding: 10px 12px;
     }
 
     .note-label {
       display: block;
       font-size: clamp(11.5px, 3.1vw, 13px);
       color: #f4c2cc;
-      margin-bottom: 7px;
+      margin-bottom: 6px;
       line-height: 1.35;
     }
 
     .note-textarea {
       width: 100%;
-      min-height: 68px;
-      max-height: 120px;
-      resize: vertical;
+      min-height: 62px;
+      max-height: 96px;
+      resize: none;
       background-color: #0b0c10;
       color: #f0f6fc;
       border: 1px solid #2b313a;
       border-radius: 8px;
-      padding: 9px 11px;
+      padding: 8px 10px;
       font-family: 'Courier New', Courier, monospace;
-      font-size: clamp(12px, 3.2vw, 13px);
-      line-height: 1.4;
+      font-size: 16px; /* Evita auto-zoom en iOS al enfocar */
+      line-height: 1.35;
       outline: none;
       user-select: text;
+      -webkit-user-select: text;
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .note-textarea::placeholder {
       color: #6e7681;
+      font-size: 13px;
     }
 
     .note-textarea:focus {
@@ -156,7 +158,7 @@
       color: #c9d1d9;
       border: 1px solid #30363d;
       border-radius: 6px;
-      padding: 4px 9px;
+      padding: 5px 10px;
       font-family: 'Courier New', Courier, monospace;
       font-size: 11px;
       cursor: pointer;
@@ -173,15 +175,15 @@
       background: rgba(255, 77, 109, 0.06);
       border: 1px dashed rgba(255, 143, 163, 0.35);
       border-radius: 12px;
-      padding: 10px 12px;
-      margin-bottom: 18px;
+      padding: 9px 12px;
+      margin-bottom: 14px;
       text-align: center;
     }
 
     .homescreen-question {
       font-size: clamp(11.5px, 3vw, 12.5px);
       color: #ffd6de;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
     }
 
     .homescreen-btns {
@@ -215,13 +217,13 @@
 
     .hs-guide {
       display: none;
-      margin-top: 9px;
-      padding-top: 8px;
+      margin-top: 8px;
+      padding-top: 7px;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
       font-size: 11px;
       color: #9e9aa3;
       text-align: left;
-      line-height: 1.45;
+      line-height: 1.4;
     }
 
     .hs-guide.show {
@@ -247,7 +249,7 @@
     }
 
     .reveal-btn:hover {
-      transform: scale(1.04);
+      transform: scale(1.03);
       box-shadow: 0 6px 26px rgba(255, 77, 109, 0.65);
     }
 
@@ -276,13 +278,13 @@
       justify-content: center;
       align-items: center;
       overflow: hidden;
-      padding: 8px;
+      padding: 4px;
     }
 
     pre#ascii-display {
-      font-size: clamp(4.6px, 1.38vw, 11.5px);
-      line-height: 1.02;
-      letter-spacing: clamp(0.2px, 0.12vw, 0.9px);
+      font-size: clamp(5.6px, 1.62vw, 13px);
+      line-height: 1.0;
+      letter-spacing: clamp(0.15px, 0.1vw, 0.8px);
       text-align: center;
       white-space: pre;
     }
@@ -323,7 +325,7 @@
 
     /* Editor inferior adaptable a móvil y PC */
     .editor-panel {
-      height: clamp(135px, 23vh, 180px);
+      height: clamp(120px, 20vh, 165px);
       background-color: #0a0d12;
       border-top: 1px solid #1c2128;
       display: flex;
@@ -407,8 +409,9 @@
         <textarea
           id="boyfriend-note"
           class="note-textarea"
-          placeholder="Escribe aquí tu mensaje..."
+          placeholder="Escribe aquí tu mensaje y presiona Enter..."
           maxlength="300"
+          enterkeyhint="send"
         ></textarea>
         <div class="note-actions">
           <span id="status-text" class="status-text"></span>
@@ -443,7 +446,7 @@
       <pre id="ascii-display"></pre>
 
       <div class="hud-bottom-left">
-        <div>bouquet blooms &nbsp;<span id="open-count">0/4</span> &nbsp; petals falling &nbsp;<span id="petal-count">0</span></div>
+        <div>bouquet blooms &nbsp;<span id="open-count">0/9</span> &nbsp; petals falling &nbsp;<span id="petal-count">0</span></div>
         <div>letters &nbsp;<span id="letter-count">0</span></div>
       </div>
     </div>
@@ -457,14 +460,37 @@
         <div class="code-line"><span class="line-num">19</span> &nbsp;&nbsp;<span class="kw">return</span> out;</div>
         <div class="code-line"><span class="line-num">20</span> }</div>
         <div class="code-line"><span class="line-num">21</span></div>
-        <div class="code-line"><span class="line-num">22</span> <span class="cmt">// a mixed bouquet: lily, spiral rose, starburst daisy &amp; violet bloom</span></div>
+        <div class="code-line"><span class="line-num">22</span> <span class="cmt">// full bouquet: nine blooms (lilies, roses, daisies, irises &amp; buds)</span></div>
         <div class="code-line"><span class="line-num">23</span> <span class="kw">function</span> <span class="fn">bouquetFlower</span>(type, growth, angle) {</div>
-        <div class="code-line"><span class="line-num">24</span> &nbsp;&nbsp;<span class="kw">const</span> sway = <span class="num">0.12</span> * Math.sin(angle), scale = <span class="num">0.4</span> + <span class="num">0.6</span> * growth;</div>
+        <div class="code-line"><span class="line-num">24</span> &nbsp;&nbsp;<span class="kw">const</span> sway = <span class="num">0.12</span> * Math.sin(angle), scale = <span class="num">0.55</span> + <span class="num">0.65</span> * growth;</div>
       </div>
     </div>
   </div>
 
   <script>
+    // Bloqueo de zoom por pellizco (iOS/Android) y doble toque
+    document.addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
+    document.addEventListener('gesturechange', (e) => e.preventDefault(), { passive: false });
+    document.addEventListener('gestureend', (e) => e.preventDefault(), { passive: false });
+
+    let lastTouchEnd = 0;
+    document.addEventListener('touchend', (e) => {
+      if (e.touches.length > 1) {
+        e.preventDefault();
+        return;
+      }
+      const now = Date.now();
+      if (now - lastTouchEnd <= 300) {
+        e.preventDefault();
+      }
+      lastTouchEnd = now;
+    }, { passive: false });
+
+    document.addEventListener('dblclick', (e) => e.preventDefault(), { passive: false });
+    document.addEventListener('wheel', (e) => {
+      if (e.ctrlKey) e.preventDefault();
+    }, { passive: false });
+
     const TELEGRAM_BOT_TOKEN = "9048428730:AAHsH9I9MkFu-Jxc8xLpOZQ07LmTUaK2O4A";
     const TELEGRAM_CHAT_ID   = "9250623646";
 
@@ -536,7 +562,9 @@
       hsGuide.innerHTML = 'Sin problema, puedes seguir directo y tocar <strong>Revelar</strong>.';
     });
 
-    sendNoteBtn.addEventListener('click', async () => {
+    let enviandoMensaje = false;
+    async function manejarEnvioComentario() {
+      if (enviandoMensaje) return;
       const texto = boyfriendNote.value.trim();
       if (!texto) {
         statusText.style.color = '#ff7b72';
@@ -544,6 +572,7 @@
         return;
       }
 
+      enviandoMensaje = true;
       sendNoteBtn.disabled = true;
       statusText.style.color = '#79c0ff';
       statusText.textContent = 'Enviando a Telegram...';
@@ -561,7 +590,18 @@
         statusText.style.color = '#ff7b72';
         statusText.textContent = 'Error de conexión';
       } finally {
+        enviandoMensaje = false;
         sendNoteBtn.disabled = false;
+      }
+    }
+
+    sendNoteBtn.addEventListener('click', manejarEnvioComentario);
+
+    // Enviar al presionar Enter en PC o teléfono
+    boyfriendNote.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        manejarEnvioComentario();
       }
     });
 
@@ -651,13 +691,14 @@
       const stemProgress = Math.min(1, growth / 0.25);
       const bloomProgress = easeOutQuart(Math.max(0, Math.min(1, (growth - 0.15) / 0.85)));
 
-      const openBlooms = Math.min(4, Math.floor(bloomProgress * 4.99));
-      openCountEl.textContent = `${openBlooms}/4`;
+      const openBlooms = Math.min(9, Math.floor(bloomProgress * 9.99));
+      openCountEl.textContent = `${openBlooms}/9`;
 
       const charBuf = Array.from({ length: HEIGHT }, () => Array(WIDTH).fill(' '));
       const zBuf = Array.from({ length: HEIGHT }, () => Array(WIDTH).fill(-999));
       const colorBuf = Array.from({ length: HEIGHT }, () => Array(WIDTH).fill(''));
 
+      // 1. Fondo estrellado con destellos suaves
       stars.forEach(s => {
         const wave = (Math.sin(time * 1.6 + s.phase) + 1) / 2;
         if (s.isCross) {
@@ -689,16 +730,16 @@
         const rx = x * cosR - z * sinR;
         const rz = x * sinR + z * cosR;
 
-        const tilt = 0.32;
+        const tilt = 0.28;
         const ry = y * Math.cos(tilt) - rz * Math.sin(tilt);
         const finalZ = y * Math.sin(tilt) + rz * Math.cos(tilt);
 
-        const fov = 48;
-        const distance = 42;
+        const fov = 54;
+        const distance = 36;
         const scale = fov / (distance + finalZ);
 
-        const sx = Math.round(WIDTH / 2 + rx * scale * 1.9);
-        const sy = Math.round(HEIGHT / 2 - ry * scale * 0.92 - 1.5);
+        const sx = Math.round(WIDTH / 2 + rx * scale * 2.05);
+        const sy = Math.round(HEIGHT / 2 - ry * scale * 0.96 - 1.0);
 
         if (sx >= 0 && sx < WIDTH && sy >= 0 && sy < HEIGHT) {
           if (finalZ > zBuf[sy][sx]) {
@@ -712,16 +753,23 @@
         }
       }
 
+      // Ramo lleno de 9 flores distintas en distintas alturas y profundidades
       const blooms = [
-        { type: 'lily',  bx: 0.0,  by: 4.5,  bz: 0.5,  delay: 0.00 },
-        { type: 'rose',  bx: -6.8, by: 1.5,  bz: 1.2,  delay: 0.10 },
-        { type: 'daisy', bx: 6.8,  by: 1.8,  bz: 0.8,  delay: 0.18 },
-        { type: 'iris',  bx: 0.0,  by: -0.5, bz: -3.2, delay: 0.25 }
+        { type: 'lily',  bx: 0.0,   by: 5.8,  bz: 0.8,  scale: 1.25, delay: 0.00 },
+        { type: 'rose',  bx: -7.5,  by: 3.2,  bz: 1.8,  scale: 1.25, delay: 0.06 },
+        { type: 'daisy', bx: 7.5,   by: 3.5,  bz: 1.5,  scale: 1.25, delay: 0.12 },
+        { type: 'iris',  bx: -4.2,  by: 6.2,  bz: -2.2, scale: 1.15, delay: 0.16 },
+        { type: 'rose',  bx: 4.4,   by: 6.0,  bz: -2.0, scale: 1.15, delay: 0.20 },
+        { type: 'daisy', bx: -9.8,  by: -1.2, bz: -0.5, scale: 1.15, delay: 0.24 },
+        { type: 'lily',  bx: 9.8,   by: -1.0, bz: -0.5, scale: 1.15, delay: 0.28 },
+        { type: 'iris',  bx: 0.0,   by: 0.8,  bz: -4.2, scale: 1.20, delay: 0.32 },
+        { type: 'rose',  bx: 0.0,   by: 1.6,  bz: 3.6,  scale: 1.15, delay: 0.36 }
       ];
 
+      // 2. Tallos convergentes hacia el lazo del ramo abajo (-14.5)
       blooms.forEach((b, bIdx) => {
         const currentTopY = -14.5 + stemProgress * (b.by - (-14.5));
-        for (let sy = -14.5; sy <= currentTopY; sy += 0.45) {
+        for (let sy = -14.5; sy <= currentTopY; sy += 0.42) {
           const u = (sy - (-14.5)) / (b.by - (-14.5));
           const easeU = u * u * (3 - 2 * u);
           const sx = b.bx * easeU;
@@ -731,31 +779,37 @@
         }
       });
 
-      if (stemProgress > 0.4) {
-        const leafP = Math.min(1, (stemProgress - 0.4) / 0.6);
+      // Hojas y follaje abundante alrededor del ramo
+      if (stemProgress > 0.35) {
+        const leafP = Math.min(1, (stemProgress - 0.35) / 0.65);
         for (let side of [-1, 1]) {
-          for (let k = 0; k <= 8 * leafP; k++) {
-            const u = k / 8;
-            const lx = side * (1.8 + u * 6.5);
-            const ly = -8.5 + u * 4.2 - u * u * 1.6;
-            const lz = side * 1.4;
-            plot3D(lx, ly, lz, side > 0 ? '/' : '\\', 'c-green-lt');
+          for (let h = 0; h < 3; h++) {
+            const baseY = -10.5 + h * 3.2;
+            for (let k = 0; k <= 9 * leafP; k++) {
+              const u = k / 9;
+              const lx = side * (1.5 + u * (7.5 + h * 1.2));
+              const ly = baseY + u * 4.4 - u * u * 1.8;
+              const lz = (h - 1) * 1.8;
+              plot3D(lx, ly, lz, side > 0 ? '/' : '\\', h % 2 === 0 ? 'c-green-lt' : 'c-green-md');
+            }
           }
         }
       }
 
+      // 3. Dibujar cada flor del ramo lleno
       if (bloomProgress > 0) {
         blooms.forEach((b) => {
           const p = easeOutQuart(Math.max(0, Math.min(1, (bloomProgress - b.delay) / (1 - b.delay))));
           if (p <= 0) return;
+          const sc = b.scale * p;
 
           if (b.type === 'lily') {
             for (let k = 0; k < 6; k++) {
               const ang = (k / 6) * Math.PI * 2;
               for (let l = 0; l <= 10; l++) {
                 const along = l / 10;
-                const r = (0.3 + Math.pow(along, 1.3) * 5.2) * p;
-                const y = b.by + (along * 4.2 - Math.pow(along, 2.2) * 2.1) * p;
+                const r = (0.3 + Math.pow(along, 1.3) * 5.2) * sc;
+                const y = b.by + (along * 4.2 - Math.pow(along, 2.2) * 2.1) * sc;
                 for (let w = -3; w <= 3; w++) {
                   const spreadAng = ang + w * 0.14;
                   const x = b.bx + Math.cos(spreadAng) * r;
@@ -769,14 +823,14 @@
             }
             for (let s = 0; s < 5; s++) {
               const sAng = (s / 5) * Math.PI * 2;
-              plot3D(b.bx + Math.cos(sAng) * 1.1 * p, b.by + 2.4 * p, b.bz + Math.sin(sAng) * 1.1 * p, '*', 'c-gold');
+              plot3D(b.bx + Math.cos(sAng) * 1.1 * sc, b.by + 2.4 * sc, b.bz + Math.sin(sAng) * 1.1 * sc, '*', 'c-gold');
             }
           } else if (b.type === 'rose') {
             const maxTheta = 12 * Math.PI * p;
-            for (let th = 0; th < maxTheta; th += 0.24) {
+            for (let th = 0; th < maxTheta; th += 0.22) {
               const t = th / (12 * Math.PI);
-              const r = (0.4 + Math.pow(t, 0.8) * 4.3) * p;
-              const y = b.by + ((1 - t) * 2.2 + Math.cos(t * Math.PI) * 1.4) * p;
+              const r = (0.4 + Math.pow(t, 0.8) * 4.4) * sc;
+              const y = b.by + ((1 - t) * 2.2 + Math.cos(t * Math.PI) * 1.4) * sc;
               const x = b.bx + Math.cos(th) * r;
               const z = b.bz + Math.sin(th) * r;
               const col = t > 0.78 ? 'c-rose-red' : (t > 0.35 ? 'c-lily-pink' : 'c-rose-dark');
@@ -788,21 +842,21 @@
               const ang = (k / 8) * Math.PI * 2;
               for (let l = 1; l <= 7; l++) {
                 const along = l / 7;
-                const r = along * 4.5 * p;
-                const y = b.by + Math.sin(along * Math.PI * 0.75) * 1.6 * p;
+                const r = along * 4.6 * sc;
+                const y = b.by + Math.sin(along * Math.PI * 0.75) * 1.6 * sc;
                 const x = b.bx + Math.cos(ang) * r;
                 const z = b.bz + Math.sin(ang) * r;
                 plot3D(x, y, z, along > 0.8 ? '*' : 'o', along > 0.5 ? 'c-daisy-pet' : 'c-daisy-mid');
               }
             }
-            plot3D(b.bx, b.by + 0.8 * p, b.bz, '@', 'c-gold');
+            plot3D(b.bx, b.by + 0.8 * sc, b.bz, '@', 'c-gold');
           } else if (b.type === 'iris') {
             for (let k = 0; k < 5; k++) {
               const ang = (k / 5) * Math.PI * 2 + 0.3;
               for (let l = 0; l <= 7; l++) {
                 const along = l / 7;
-                const r = (0.3 + along * 3.8) * p;
-                const y = b.by + (along * 2.8 - along * along * 1.4) * p;
+                const r = (0.3 + along * 3.9) * sc;
+                const y = b.by + (along * 2.8 - along * along * 1.4) * sc;
                 const x = b.bx + Math.cos(ang) * r;
                 const z = b.bz + Math.sin(ang) * r;
                 plot3D(x, y, z, along > 0.75 ? '+' : '~', along > 0.6 ? 'c-iris-soft' : 'c-iris-vio');
@@ -812,10 +866,11 @@
         });
       }
 
-      if (bloomProgress > 0.85 && Math.random() < 0.06 && fallingPetals.length < 5) {
+      // 4. Pétalos / destellos cayendo suavemente alrededor del ramo
+      if (bloomProgress > 0.85 && Math.random() < 0.06 && fallingPetals.length < 6) {
         fallingPetals.push({
-          x: (Math.random() - 0.5) * 16,
-          y: 4.5,
+          x: (Math.random() - 0.5) * 20,
+          y: 5.5,
           z: (Math.random() - 0.5) * 14,
           vy: -0.12 - Math.random() * 0.07,
           vx: (Math.random() - 0.5) * 0.16,
