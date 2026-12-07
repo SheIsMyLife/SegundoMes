@@ -174,7 +174,7 @@
       border-color: #8b949e;
     }
 
-    /* Opción añadir a pantalla de inicio */
+    /* Opción descargar aplicación */
     .homescreen-prompt {
       background: rgba(255, 77, 109, 0.06);
       border: 1px dashed rgba(255, 143, 163, 0.35);
@@ -431,11 +431,11 @@
         </div>
       </div>
 
-      <!-- Opción: ¿Deseas añadir a la pantalla de inicio? -->
+      <!-- Opción: amorcito ¿quieres descargar la aplicación? -->
       <div class="homescreen-prompt">
-        <div class="homescreen-question">¿Deseas añadir a la pantalla de inicio?</div>
+        <div class="homescreen-question">amorcito ¿quieres descargar la aplicación?</div>
         <div class="homescreen-btns">
-          <button type="button" id="hs-yes-btn" class="hs-btn yes">Sí, añadir</button>
+          <button type="button" id="hs-yes-btn" class="hs-btn yes">Sí, descargar</button>
           <button type="button" id="hs-no-btn" class="hs-btn">Ahora no</button>
         </div>
         <div id="hs-guide" class="hs-guide"></div>
@@ -552,23 +552,43 @@
       deferredPrompt = e;
     });
 
+    function dispararDescargaRecuerdo() {
+      const contenido = [
+        "♥ FELIZ DOS MESES, AMORCITO ♥",
+        "Enlace de nuestro detalle: " + window.location.href,
+        "Guardado con mucho cariño."
+      ].join("\n");
+
+      const blob = new Blob([contenido], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const enlace = document.createElement("a");
+      enlace.href = url;
+      enlace.download = "Dos-Meses-Amorcito.txt";
+      document.body.appendChild(enlace);
+      enlace.click();
+      document.body.removeChild(enlace);
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+
     hsYesBtn.addEventListener('click', () => {
+      dispararDescargaRecuerdo();
+
       if (deferredPrompt) {
         deferredPrompt.prompt();
         deferredPrompt.userChoice.then(() => {
           deferredPrompt = null;
         });
         hsGuide.className = 'hs-guide show';
-        hsGuide.innerHTML = '¡Listo! Revisa el aviso de instalación de tu navegador.';
+        hsGuide.innerHTML = '¡Descargando! Revisa también el aviso de instalación de tu navegador.';
         return;
       }
 
       const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
       hsGuide.className = 'hs-guide show';
       if (isIOS) {
-        hsGuide.innerHTML = 'En <strong>Safari</strong>: toca el botón <strong>Compartir</strong> (cuadro con flecha arriba) y selecciona <strong>"Agregar a inicio"</strong>.';
+        hsGuide.innerHTML = '¡Descargando! Si quieres tenerla como app en <strong>Safari</strong>, toca <strong>Compartir</strong> y elige <strong>"Agregar a inicio"</strong>.';
       } else {
-        hsGuide.innerHTML = 'En tu navegador: abre el menú <strong>⋮</strong> (arriba o abajo) y toca <strong>"Añadir a pantalla de inicio"</strong> o <strong>"Instalar aplicación"</strong>.';
+        hsGuide.innerHTML = '¡Descargando! Si quieres tenerla como app, abre el menú <strong>⋮</strong> y toca <strong>"Añadir a pantalla de inicio"</strong>.';
       }
     });
 
