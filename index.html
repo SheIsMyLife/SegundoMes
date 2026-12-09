@@ -225,23 +225,24 @@
       justify-content: center;
       align-items: center;
       overflow: hidden;
-      padding: 0;
+      padding: 12px 6px;
     }
 
     pre#ascii-display {
-      font-size: clamp(4.6px, 1.42vw, 12.5px);
-      line-height: 0.98;
-      letter-spacing: 0px;
+      font-size: clamp(2.8px, 0.88vh, 8.5px); /* Ajustado por altura de pantalla */
+      line-height: 0.94;
+      letter-spacing: -0.1px;
       text-align: center;
       white-space: pre;
       max-width: 100%;
+      max-height: 100%;
       overflow: hidden;
     }
 
     .hud-top-right {
       position: absolute;
-      top: 12px;
-      right: 16px;
+      top: 14px;
+      right: 18px;
       font-size: clamp(10.5px, 2.5vw, 12px);
       color: #8b949e;
       display: flex;
@@ -260,8 +261,8 @@
 
     .hud-bottom-left {
       position: absolute;
-      bottom: 10px;
-      left: 16px;
+      bottom: 12px;
+      left: 18px;
       font-size: clamp(10.5px, 2.5vw, 12px);
       color: #8b949e;
       line-height: 1.45;
@@ -274,7 +275,7 @@
 
     /* Editor inferior adaptable a móvil y PC */
     .editor-panel {
-      height: clamp(120px, 20vh, 165px);
+      height: clamp(105px, 16vh, 140px);
       background-color: #0a0d12;
       border-top: 1px solid #1c2128;
       display: flex;
@@ -324,7 +325,7 @@
     .num { color: #79c0ff; }
     .cmt { color: #6e7681; }
 
-    /* Paletas definidas del ramo de flores */
+    /* Paletas de color del ramo */
     .c-lily-pink   { color: #ff8fa3; }
     .c-lily-white  { color: #fff0f3; }
     .c-rose-red    { color: #f2445a; }
@@ -343,7 +344,7 @@
 </head>
 <body>
 
-  <!-- AUDIO EN LOOP (sube cancion.mp3 junto a index.html en tu repo) -->
+  <!-- AUDIO EN LOOP -->
   <audio id="bg-music" src="cancion.mp3" loop preload="auto"></audio>
 
   <!-- CARTA INICIAL -->
@@ -399,15 +400,15 @@
         <div class="code-line"><span class="line-num">19</span> &nbsp;&nbsp;<span class="kw">return</span> out;</div>
         <div class="code-line"><span class="line-num">20</span> }</div>
         <div class="code-line"><span class="line-num">21</span></div>
-        <div class="code-line"><span class="line-num">22</span> <span class="cmt">// full bouquet: nine defined blooms filling upper &amp; lower frame</span></div>
+        <div class="code-line"><span class="line-num">22</span> <span class="cmt">// full bouquet: nine blooms (lilies, roses, daisies, irises &amp; buds)</span></div>
         <div class="code-line"><span class="line-num">23</span> <span class="kw">function</span> <span class="fn">bouquetFlower</span>(type, growth, angle) {</div>
-        <div class="code-line"><span class="line-num">24</span> &nbsp;&nbsp;<span class="kw">const</span> sway = <span class="num">0.12</span> * Math.sin(angle), scale = <span class="num">0.8</span> + <span class="num">0.7</span> * growth;</div>
+        <div class="code-line"><span class="line-num">24</span> &nbsp;&nbsp;<span class="kw">const</span> sway = <span class="num">0.12</span> * Math.sin(angle), scale = <span class="num">0.55</span> + <span class="num">0.65</span> * growth;</div>
       </div>
     </div>
   </div>
 
   <script>
-    // Bloqueo estricto de zoom, pellizco y arrastre accidental de pantalla
+    // Bloqueo estricto de zoom y gestos táctiles
     document.addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
     document.addEventListener('gesturechange', (e) => e.preventDefault(), { passive: false });
     document.addEventListener('gestureend', (e) => e.preventDefault(), { passive: false });
@@ -538,17 +539,16 @@
       statusText.textContent = '';
     });
 
+    // Subimos HEIGHT a 72 para cubrir verticalmente toda la pantalla del teléfono
     const WIDTH = 114;
-    const HEIGHT = 50;
+    const HEIGHT = 72;
 
-    const STEM_CHARS  = "|/\\[]";
-    const ROSE_CHARS  = "@#%&";
-    const LILY_CHARS  = "*+o";
-    const DAISY_CHARS = "o*";
-    const IRIS_CHARS  = "~+";
+    const STEM_CHARS  = "658%|[]{}z";
+    const PETAL_CHARS = ")*+o~a@&%#";
+    const EDGE_CHARS  = "/\\|<>~^";
 
     const stars = [];
-    for (let i = 0; i < 140; i++) {
+    for (let i = 0; i < 220; i++) {
       stars.push({
         x: Math.floor(Math.random() * WIDTH),
         y: Math.floor(Math.random() * HEIGHT),
@@ -609,6 +609,7 @@
       const zBuf = Array.from({ length: HEIGHT }, () => Array(WIDTH).fill(-999));
       const colorBuf = Array.from({ length: HEIGHT }, () => Array(WIDTH).fill(''));
 
+      // Estrellas en todo el alto vertical de 72 filas
       stars.forEach(s => {
         const wave = (Math.sin(time * 1.6 + s.phase) + 1) / 2;
         if (s.isCross) {
@@ -644,12 +645,13 @@
         const ry = y * Math.cos(tilt) - rz * Math.sin(tilt);
         const finalZ = y * Math.sin(tilt) + rz * Math.cos(tilt);
 
-        const fov = 66;
-        const distance = 28;
+        const fov = 54;
+        const distance = 30;
         const scale = fov / (distance + finalZ);
 
-        const sx = Math.round(WIDTH / 2 + rx * scale * 2.1);
-        const sy = Math.round(HEIGHT / 2 - ry * scale * 1.18 - 0.5);
+        const sx = Math.round(WIDTH / 2 + rx * scale * 2.02);
+        // Multiplicador vertical ajustado a 1.62 para llenar las 72 filas
+        const sy = Math.round(HEIGHT / 2 - ry * scale * 1.62 + 2.0);
 
         if (sx >= 0 && sx < WIDTH && sy >= 0 && sy < HEIGHT) {
           if (finalZ > zBuf[sy][sx]) {
@@ -663,24 +665,24 @@
         }
       }
 
-      // 9 flores distribuidas arriba, al medio y abajo para llenar el espacio negro
+      // Distribución alta y extendida por todo el lienzo
       const blooms = [
-        { type: 'lily',  bx: 0.0,   by: 11.2, bz: 0.8,  scale: 1.38, delay: 0.00 },
-        { type: 'iris',  bx: -6.8,  by: 10.4, bz: -1.6, scale: 1.32, delay: 0.05 },
-        { type: 'rose',  bx: 6.8,   by: 10.4, bz: -1.6, scale: 1.32, delay: 0.10 },
-        { type: 'rose',  bx: -9.2,  by: 3.6,  bz: 1.8,  scale: 1.40, delay: 0.14 },
-        { type: 'daisy', bx: 9.2,   by: 3.8,  bz: 1.6,  scale: 1.40, delay: 0.18 },
-        { type: 'lily',  bx: 0.0,   by: 4.5,  bz: 2.6,  scale: 1.36, delay: 0.22 },
-        { type: 'daisy', bx: -7.6,  by: -3.8, bz: 1.2,  scale: 1.35, delay: 0.26 },
-        { type: 'iris',  bx: 7.6,   by: -3.8, bz: 1.2,  scale: 1.35, delay: 0.30 },
-        { type: 'rose',  bx: 0.0,   by: -5.2, bz: -1.5, scale: 1.32, delay: 0.34 }
+        { type: 'lily',  bx: 0.0,   by: 12.0, bz: 0.8,  scale: 1.35, delay: 0.00 },
+        { type: 'rose',  bx: -7.5,  by: 7.2,  bz: 1.8,  scale: 1.32, delay: 0.06 },
+        { type: 'daisy', bx: 7.5,   by: 7.5,  bz: 1.5,  scale: 1.32, delay: 0.12 },
+        { type: 'iris',  bx: -5.2,  by: 11.2, bz: -2.2, scale: 1.25, delay: 0.16 },
+        { type: 'rose',  bx: 5.4,   by: 11.0, bz: -2.0, scale: 1.25, delay: 0.20 },
+        { type: 'daisy', bx: -10.2, by: -0.5, bz: -0.5, scale: 1.28, delay: 0.24 },
+        { type: 'lily',  bx: 10.2,  by: -0.2, bz: -0.5, scale: 1.28, delay: 0.28 },
+        { type: 'iris',  bx: 0.0,   by: 2.2,  bz: -4.2, scale: 1.32, delay: 0.32 },
+        { type: 'rose',  bx: 0.0,   by: 3.2,  bz: 3.6,  scale: 1.26, delay: 0.36 }
       ];
 
-      // Tallos largos hacia abajo para ocupar la zona inferior[cite: 4]
+      // Tallos extendidos hacia abajo hasta -21 para llenar la base
       blooms.forEach((b, bIdx) => {
-        const bottomY = -20.5;
+        const bottomY = -21.0;
         const currentTopY = bottomY + stemProgress * (b.by - bottomY);
-        for (let sy = bottomY; sy <= currentTopY; sy += 0.45) {
+        for (let sy = bottomY; sy <= currentTopY; sy += 0.42) {
           const u = (sy - bottomY) / (b.by - bottomY);
           const easeU = u * u * (3 - 2 * u);
           const sx = b.bx * easeU;
@@ -690,24 +692,22 @@
         }
       });
 
-      // Hojas frondosas en varios niveles del ramo
       if (stemProgress > 0.35) {
         const leafP = Math.min(1, (stemProgress - 0.35) / 0.65);
         for (let side of [-1, 1]) {
           for (let h = 0; h < 4; h++) {
-            const baseY = -16.5 + h * 4.2;
+            const baseY = -16.0 + h * 4.2;
             for (let k = 0; k <= 9 * leafP; k++) {
               const u = k / 9;
-              const lx = side * (1.2 + u * (8.5 + h * 0.8));
-              const ly = baseY + u * 4.2 - u * u * 1.6;
-              const lz = (h - 1.5) * 1.5;
+              const lx = side * (1.5 + u * (7.5 + h * 1.2));
+              const ly = baseY + u * 4.4 - u * u * 1.8;
+              const lz = (h - 1) * 1.8;
               plot3D(lx, ly, lz, side > 0 ? '/' : '\\', h % 2 === 0 ? 'c-green-lt' : 'c-green-md');
             }
           }
         }
       }
 
-      // Flores con contornos y pétalos limpios y definidos
       if (bloomProgress > 0) {
         blooms.forEach((b) => {
           const p = easeOutQuart(Math.max(0, Math.min(1, (bloomProgress - b.delay) / (1 - b.delay))));
@@ -717,78 +717,73 @@
           if (b.type === 'lily') {
             for (let k = 0; k < 6; k++) {
               const ang = (k / 6) * Math.PI * 2;
-              for (let l = 0; l <= 9; l++) {
-                const along = l / 9;
-                const r = (0.25 + Math.pow(along, 1.25) * 4.6) * sc;
-                const y = b.by + (along * 3.8 - Math.pow(along, 2.2) * 1.9) * sc;
-                for (let w = -2; w <= 2; w++) {
-                  const spreadAng = ang + w * 0.13;
+              for (let l = 0; l <= 10; l++) {
+                const along = l / 10;
+                const r = (0.3 + Math.pow(along, 1.3) * 5.2) * sc;
+                const y = b.by + (along * 4.2 - Math.pow(along, 2.2) * 2.1) * sc;
+                for (let w = -3; w <= 3; w++) {
+                  const spreadAng = ang + w * 0.14;
                   const x = b.bx + Math.cos(spreadAng) * r;
                   const z = b.bz + Math.sin(spreadAng) * r;
-                  const isEdge = Math.abs(w) === 2 || along > 0.88;
-                  plot3D(
-                    x,
-                    y,
-                    z,
-                    isEdge ? '*' : LILY_CHARS[(l + k) % LILY_CHARS.length],
-                    isEdge ? 'c-lily-white' : 'c-lily-pink'
-                  );
+                  const isTip = along > 0.85 || Math.abs(w) === 3;
+                  const col = isTip ? 'c-lily-white' : 'c-lily-pink';
+                  const ch = isTip ? EDGE_CHARS[(l + Math.abs(w)) % EDGE_CHARS.length] : PETAL_CHARS[(l + k) % PETAL_CHARS.length];
+                  plot3D(x, y, z, ch, col);
                 }
               }
             }
-            for (let s = 0; s < 4; s++) {
-              const sAng = (s / 4) * Math.PI * 2;
-              plot3D(b.bx + Math.cos(sAng) * 0.9 * sc, b.by + 2.1 * sc, b.bz + Math.sin(sAng) * 0.9 * sc, '*', 'c-gold');
+            for (let s = 0; s < 5; s++) {
+              const sAng = (s / 5) * Math.PI * 2;
+              plot3D(b.bx + Math.cos(sAng) * 1.1 * sc, b.by + 2.4 * sc, b.bz + Math.sin(sAng) * 1.1 * sc, '*', 'c-gold');
             }
           } else if (b.type === 'rose') {
-            const maxTheta = 10 * Math.PI * p;
-            for (let th = 0; th < maxTheta; th += 0.25) {
-              const t = th / (10 * Math.PI);
-              const r = (0.35 + Math.pow(t, 0.78) * 3.9) * sc;
-              const y = b.by + ((1 - t) * 2.0 + Math.cos(t * Math.PI) * 1.2) * sc;
+            const maxTheta = 12 * Math.PI * p;
+            for (let th = 0; th < maxTheta; th += 0.22) {
+              const t = th / (12 * Math.PI);
+              const r = (0.4 + Math.pow(t, 0.8) * 4.4) * sc;
+              const y = b.by + ((1 - t) * 2.2 + Math.cos(t * Math.PI) * 1.4) * sc;
               const x = b.bx + Math.cos(th) * r;
               const z = b.bz + Math.sin(th) * r;
-              const col = t > 0.75 ? 'c-rose-red' : (t > 0.35 ? 'c-lily-pink' : 'c-rose-dark');
-              const ch = ROSE_CHARS[Math.floor(th * 2) % ROSE_CHARS.length];
+              const col = t > 0.78 ? 'c-rose-red' : (t > 0.35 ? 'c-lily-pink' : 'c-rose-dark');
+              const ch = PETAL_CHARS[Math.floor(th * 3) % PETAL_CHARS.length];
               plot3D(x, y, z, ch, col);
             }
           } else if (b.type === 'daisy') {
             for (let k = 0; k < 8; k++) {
               const ang = (k / 8) * Math.PI * 2;
-              for (let l = 1; l <= 6; l++) {
-                const along = l / 6;
-                const r = along * 4.1 * sc;
-                const y = b.by + Math.sin(along * Math.PI * 0.7) * 1.3 * sc;
+              for (let l = 1; l <= 7; l++) {
+                const along = l / 7;
+                const r = along * 4.6 * sc;
+                const y = b.by + Math.sin(along * Math.PI * 0.75) * 1.6 * sc;
                 const x = b.bx + Math.cos(ang) * r;
                 const z = b.bz + Math.sin(ang) * r;
-                plot3D(x, y, z, DAISY_CHARS[l % DAISY_CHARS.length], along > 0.55 ? 'c-daisy-pet' : 'c-daisy-mid');
+                plot3D(x, y, z, along > 0.8 ? '*' : 'o', along > 0.5 ? 'c-daisy-pet' : 'c-daisy-mid');
               }
             }
-            plot3D(b.bx, b.by + 0.7 * sc, b.bz, '@', 'c-gold');
+            plot3D(b.bx, b.by + 0.8 * sc, b.bz, '@', 'c-gold');
           } else if (b.type === 'iris') {
-            for (let k = 0; k < 6; k++) {
-              const ang = (k / 6) * Math.PI * 2 + 0.25;
-              for (let l = 0; l <= 6; l++) {
-                const along = l / 6;
-                const r = (0.25 + along * 3.6) * sc;
-                const y = b.by + (along * 2.5 - along * along * 1.3) * sc;
+            for (let k = 0; k < 5; k++) {
+              const ang = (k / 5) * Math.PI * 2 + 0.3;
+              for (let l = 0; l <= 7; l++) {
+                const along = l / 7;
+                const r = (0.3 + along * 3.9) * sc;
+                const y = b.by + (along * 2.8 - along * along * 1.4) * sc;
                 const x = b.bx + Math.cos(ang) * r;
                 const z = b.bz + Math.sin(ang) * r;
-                plot3D(x, y, z, IRIS_CHARS[l % IRIS_CHARS.length], along > 0.6 ? 'c-iris-soft' : 'c-iris-vio');
+                plot3D(x, y, z, along > 0.75 ? '+' : '~', along > 0.6 ? 'c-iris-soft' : 'c-iris-vio');
               }
             }
           }
         });
       }
 
-      // Destellos cayendo en todo el alto del ramo
-      if (bloomProgress > 0.85 && Math.random() < 0.06 && fallingPetals.length < 6) {
+      if (bloomProgress > 0.85 && Math.random() < 0.06 && fallingPetals.length < 7) {
         fallingPetals.push({
-          x: (Math.random() - 0.5) * 22,
+          x: (Math.random() - 0.5) * 20,
           y: 12.0,
-          z: (Math.random() - 0.5) * 12,
-          vy: -0.14 - Math.random() * 0.07,
-          vx: (Math.random() - 0.5) * 0.14,
+          z: (Math.random() - 0.5) * 14,
+          vy: -0.12 - Math.random() * 0.07,
+          vx: (Math.random() - 0.5) * 0.16,
           col: Math.random() > 0.5 ? 'c-rose-red' : 'c-gold'
         });
       }
@@ -796,9 +791,9 @@
       for (let i = fallingPetals.length - 1; i >= 0; i--) {
         const p = fallingPetals[i];
         p.y += p.vy;
-        p.x += p.vx + Math.sin(time * 2.4 + i) * 0.08;
+        p.x += p.vx + Math.sin(time * 2.4 + i) * 0.09;
         plot3D(p.x, p.y, p.z, '*', p.col);
-        if (p.y < -21) fallingPetals.splice(i, 1);
+        if (p.y < -22) fallingPetals.splice(i, 1);
       }
 
       petalCountEl.textContent = fallingPetals.length;
