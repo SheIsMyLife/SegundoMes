@@ -229,7 +229,7 @@
     }
 
     pre#ascii-display {
-      font-size: clamp(2.8px, 0.88vh, 8.5px); /* Ajustado por altura de pantalla */
+      font-size: clamp(2.8px, 0.88vh, 8.5px);
       line-height: 0.94;
       letter-spacing: -0.1px;
       text-align: center;
@@ -400,7 +400,7 @@
         <div class="code-line"><span class="line-num">19</span> &nbsp;&nbsp;<span class="kw">return</span> out;</div>
         <div class="code-line"><span class="line-num">20</span> }</div>
         <div class="code-line"><span class="line-num">21</span></div>
-        <div class="code-line"><span class="line-num">22</span> <span class="cmt">// full bouquet: nine blooms (lilies, roses, daisies, irises &amp; buds)</span></div>
+        <div class="code-line"><span class="line-num">22</span> <span class="cmt">// full bouquet: nine blooms with prominent lilies</span></div>
         <div class="code-line"><span class="line-num">23</span> <span class="kw">function</span> <span class="fn">bouquetFlower</span>(type, growth, angle) {</div>
         <div class="code-line"><span class="line-num">24</span> &nbsp;&nbsp;<span class="kw">const</span> sway = <span class="num">0.12</span> * Math.sin(angle), scale = <span class="num">0.55</span> + <span class="num">0.65</span> * growth;</div>
       </div>
@@ -539,7 +539,6 @@
       statusText.textContent = '';
     });
 
-    // Subimos HEIGHT a 72 para cubrir verticalmente toda la pantalla del teléfono
     const WIDTH = 114;
     const HEIGHT = 72;
 
@@ -609,7 +608,6 @@
       const zBuf = Array.from({ length: HEIGHT }, () => Array(WIDTH).fill(-999));
       const colorBuf = Array.from({ length: HEIGHT }, () => Array(WIDTH).fill(''));
 
-      // Estrellas en todo el alto vertical de 72 filas
       stars.forEach(s => {
         const wave = (Math.sin(time * 1.6 + s.phase) + 1) / 2;
         if (s.isCross) {
@@ -650,7 +648,6 @@
         const scale = fov / (distance + finalZ);
 
         const sx = Math.round(WIDTH / 2 + rx * scale * 2.02);
-        // Multiplicador vertical ajustado a 1.62 para llenar las 72 filas
         const sy = Math.round(HEIGHT / 2 - ry * scale * 1.62 + 2.0);
 
         if (sx >= 0 && sx < WIDTH && sy >= 0 && sy < HEIGHT) {
@@ -665,20 +662,19 @@
         }
       }
 
-      // Distribución alta y extendida por todo el lienzo
+      // Ramo con varios lirios destacados junto a rosas, margaritas e irises
       const blooms = [
-        { type: 'lily',  bx: 0.0,   by: 12.0, bz: 0.8,  scale: 1.35, delay: 0.00 },
-        { type: 'rose',  bx: -7.5,  by: 7.2,  bz: 1.8,  scale: 1.32, delay: 0.06 },
-        { type: 'daisy', bx: 7.5,   by: 7.5,  bz: 1.5,  scale: 1.32, delay: 0.12 },
-        { type: 'iris',  bx: -5.2,  by: 11.2, bz: -2.2, scale: 1.25, delay: 0.16 },
-        { type: 'rose',  bx: 5.4,   by: 11.0, bz: -2.0, scale: 1.25, delay: 0.20 },
-        { type: 'daisy', bx: -10.2, by: -0.5, bz: -0.5, scale: 1.28, delay: 0.24 },
-        { type: 'lily',  bx: 10.2,  by: -0.2, bz: -0.5, scale: 1.28, delay: 0.28 },
-        { type: 'iris',  bx: 0.0,   by: 2.2,  bz: -4.2, scale: 1.32, delay: 0.32 },
-        { type: 'rose',  bx: 0.0,   by: 3.2,  bz: 3.6,  scale: 1.26, delay: 0.36 }
+        { type: 'lily',  bx: 0.0,   by: 12.0, bz: 0.8,  scale: 1.42, delay: 0.00 },
+        { type: 'lily',  bx: -6.8,  by: 10.5, bz: -1.6, scale: 1.35, delay: 0.06 },
+        { type: 'rose',  bx: 7.2,   by: 8.8,  bz: 1.5,  scale: 1.32, delay: 0.12 },
+        { type: 'lily',  bx: -8.2,  by: 5.5,  bz: 1.8,  scale: 1.34, delay: 0.16 },
+        { type: 'daisy', bx: 5.4,   by: 11.2, bz: -2.0, scale: 1.28, delay: 0.20 },
+        { type: 'lily',  bx: 9.8,   by: 1.5,  bz: -0.5, scale: 1.34, delay: 0.24 },
+        { type: 'daisy', bx: -9.8,  by: -0.5, bz: -0.5, scale: 1.28, delay: 0.28 },
+        { type: 'iris',  bx: 0.0,   by: 2.5,  bz: -4.2, scale: 1.32, delay: 0.32 },
+        { type: 'rose',  bx: 0.0,   by: 4.5,  bz: 3.6,  scale: 1.28, delay: 0.36 }
       ];
 
-      // Tallos extendidos hacia abajo hasta -21 para llenar la base
       blooms.forEach((b, bIdx) => {
         const bottomY = -21.0;
         const currentTopY = bottomY + stemProgress * (b.by - bottomY);
@@ -784,7 +780,7 @@
           z: (Math.random() - 0.5) * 14,
           vy: -0.12 - Math.random() * 0.07,
           vx: (Math.random() - 0.5) * 0.16,
-          col: Math.random() > 0.5 ? 'c-rose-red' : 'c-gold'
+          col: Math.random() > 0.5 ? 'c-lily-pink' : 'c-gold'
         });
       }
 
